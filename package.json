@@ -1,0 +1,12 @@
+{
+  "name": "bus_booking_system",
+  "version": "1.0.0",
+  "description": "A bus booking system ",
+  "license": "ISC",
+  "author": "Pubali Saikia",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  }
+}
