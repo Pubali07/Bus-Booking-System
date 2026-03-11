@@ -1,0 +1,35 @@
+import { Request, Response } from "express"
+import { Booking } from "../models/Booking.js"
+import { Seat } from "../models/Seat.js"
+
+export const createBooking = async (req: Request, res: Response) => {
+  try {
+
+    const { bus, seats, passengers, totalPrice } = req.body
+
+    const booking = await Booking.create({
+      bus,
+      seats,
+      passengers,
+      totalPrice
+    })
+
+    await Seat.updateMany(
+      { seatNumber: { $in: seats } },
+      { isBooked: true }
+    )
+
+    res.status(201).json({
+      success: true,
+      booking
+    })
+
+  } catch (error) {
+
+    res.status(500).json({
+      success: false,
+      message: "Booking failed"
+    })
+
+  }
+}
