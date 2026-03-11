@@ -1,5 +1,7 @@
 import { Request, Response } from "express"
 import { Bus } from "../models/Bus.js"
+import { Seat } from "../models/Seat.js"
+
 
 export const getAllBuses = async (req: Request, res: Response) => {
   try {
@@ -21,12 +23,16 @@ export const getAllBuses = async (req: Request, res: Response) => {
     })
 
   } catch (error) {
+
     res.status(500).json({
       success: false,
       message: "Error fetching buses"
     })
+
   }
 }
+
+
 
 export const getBusById = async (req: Request, res: Response) => {
   try {
@@ -42,8 +48,46 @@ export const getBusById = async (req: Request, res: Response) => {
     res.status(200).json(bus)
 
   } catch (error) {
+
     res.status(500).json({
       message: "Error fetching bus"
     })
+
+  }
+}
+
+
+
+export const createBus = async (req: Request, res: Response): Promise<void> => {
+  try {
+
+    const bus = await Bus.create(req.body)
+
+    const seats: { bus: any; seatNumber: number }[] = []
+
+    for (let i = 1; i <= bus.totalSeats; i++) {
+      seats.push({
+        bus: bus._id,
+        seatNumber: i
+      })
+    }
+
+    await Seat.insertMany(seats)
+
+    res.status(201).json({
+      success: true,
+      bus,
+      message: "Bus created and seats generated"
+    })
+
+  } catch (error) {
+
+    console.error(error)
+
+    res.status(500).json({
+      success: false,
+      message: "Bus creation failed"
+    })
+
   }
 }
