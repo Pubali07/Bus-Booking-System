@@ -1,17 +1,17 @@
-import express from "express"
-import cors from "cors"
-import cookieParser from "cookie-parser"
+import express from "express";
+import cors from "cors";
+import cookieParser from "cookie-parser";
 
-import busRoutes from "./routes/busRoutes.js"
-import bookingRoutes from "./routes/bookingRoutes.js"
+import busRoutes from "./routes/busRoutes.js";
+import bookingRoutes from "./routes/bookingRoutes.js";
 
-const app = express()
+const app = express();
 
-app.use(cors())
-app.use(express.json())
-app.use(cookieParser())
+app.use(cors());
+app.use(express.json());
+app.use(cookieParser());
 
-app.use("/api/buses", busRoutes)
-app.use("/api/bookings", bookingRoutes)
+app.use("/api/buses", busRoutes);
+app.use("/api/bookings", bookingRoutes);
 
-export { app }
+export { app };
