@@ -16,9 +16,25 @@ export const getAllBuses = async (
     if (seatType) filter.seatType = seatType;
     if (isAC === "true" || isAC === "false") filter.isAC = isAC === "true";
 
-    const buses = await Bus.find(filter);
-
-    res.status(200).json({ success: true, buses });
+    const page = Number(req.query.page) || 1;
+    const pageSize = Number(req.query.pageSize) || 10;
+    
+    const skip = (page - 1) * pageSize;
+    
+    const totalBuses = await Bus.countDocuments(filter);
+    
+    const buses = await Bus.find(filter)
+      .skip(skip)
+      .limit(pageSize);
+    
+    const totalPages = Math.ceil(totalBuses / pageSize);
+    
+    res.status(200).json({
+      success: true,
+      buses,
+      totalPages,
+      totalBuses
+    });
   } catch (error) {
     res.status(500).json({ success: false, message: "Error fetching buses" });
   }
