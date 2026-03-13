@@ -1,18 +1,21 @@
-import dotenv from "dotenv";
+import express from "express";
+import cors from "cors";
+import cookieParser from "cookie-parser";
 
-import connectDB from "./db/index.js";
-import { app } from "./app.js";
+import busRoutes from "./routes/busRoutes.js";
+import bookingRoutes from "./routes/bookingRoutes.js";
 
-dotenv.config({
-  path: ".env",
+const app = express();
+
+app.use(cors());
+app.use(express.json());
+app.use(cookieParser());
+
+app.get("/", (req, res) => {
+  res.send("Bus Booking API is running 🚍");
 });
 
-connectDB()
-  .then(() => {
-    app.listen(process.env.PORT || 8000, () => {
-      console.log(`Server is running on port: ${process.env.PORT}`);
-    });
-  })
-  .catch((err: Error) => {
-    console.error("Failed to connect to MongoDB:", err);
-  });
+app.use("/api/buses", busRoutes);
+app.use("/api/bookings", bookingRoutes);
+
+export { app };
