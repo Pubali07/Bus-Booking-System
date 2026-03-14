@@ -3,9 +3,6 @@ import { Booking } from "../models/Booking.js";
 import { Seat } from "../models/Seat.js";
 import { Bus } from "../models/Bus.js";
 
-// ─────────────────────────────────────────
-// POST /api/bookings
-// ─────────────────────────────────────────
 export const createBooking = async (
   req: Request,
   res: Response
@@ -13,13 +10,18 @@ export const createBooking = async (
   try {
     const { bus, seats, passengers, totalPrice } = req.body;
 
-    // Validate required fields
-    if (!bus || !seats?.length || !passengers?.length || totalPrice === undefined) {
-      res.status(400).json({ success: false, message: "Missing required fields" });
+    if (
+      !bus ||
+      !seats?.length ||
+      !passengers?.length ||
+      totalPrice === undefined
+    ) {
+      res
+        .status(400)
+        .json({ success: false, message: "Missing required fields" });
       return;
     }
 
-    // Check seats are still available for THIS bus
     const seatDocs = await Seat.find({ bus, seatNumber: { $in: seats } });
 
     const alreadyBooked = seatDocs
@@ -34,21 +36,22 @@ export const createBooking = async (
       return;
     }
 
-    // Create booking
-    const booking = await Booking.create({ bus, seats, passengers, totalPrice });
+    const booking = await Booking.create({
+      bus,
+      seats,
+      passengers,
+      totalPrice,
+    });
 
-    // Mark seats as booked — scoped to this bus
     await Seat.updateMany(
       { bus, seatNumber: { $in: seats } },
       { $set: { isBooked: true } }
     );
 
-    // Decrement availableSeats on the Bus document
     await Bus.findByIdAndUpdate(bus, {
       $inc: { availableSeats: -seats.length },
     });
 
-    // Response shape matches assignment spec exactly
     res.status(201).json({
       message: "Booking successful",
       id: booking._id,
@@ -61,9 +64,6 @@ export const createBooking = async (
   }
 };
 
-// ─────────────────────────────────────────
-// GET /api/bookings
-// ─────────────────────────────────────────
 export const getAllBookings = async (
   req: Request,
   res: Response
@@ -75,6 +75,8 @@ export const getAllBookings = async (
 
     res.status(200).json({ success: true, bookings });
   } catch (error) {
-    res.status(500).json({ success: false, message: "Failed to fetch bookings" });
+    res
+      .status(500)
+      .json({ success: false, message: "Failed to fetch bookings" });
   }
 };
