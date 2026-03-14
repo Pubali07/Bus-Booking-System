@@ -10,6 +10,7 @@ export interface IBus extends Document {
   seatType: "normal" | "semi-sleeper" | "sleeper";
   isAC: boolean;
   totalSeats: number;
+  availableSeats: number;
 }
 
 const busSchema: Schema<IBus> = new Schema(
@@ -18,44 +19,40 @@ const busSchema: Schema<IBus> = new Schema(
       type: String,
       required: true,
     },
-
     departureCity: {
       type: String,
       required: true,
     },
-
     arrivalCity: {
       type: String,
       required: true,
     },
-
     departureTime: {
       type: String,
       required: true,
     },
-
     arrivalTime: {
       type: String,
       required: true,
     },
-
     price: {
       type: Number,
       required: true,
     },
-
     seatType: {
       type: String,
       enum: ["normal", "semi-sleeper", "sleeper"],
       required: true,
     },
-
     isAC: {
       type: Boolean,
       default: false,
     },
-
     totalSeats: {
+      type: Number,
+      default: 40,
+    },
+    availableSeats: {
       type: Number,
       default: 40,
     },

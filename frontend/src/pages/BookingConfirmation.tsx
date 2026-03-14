@@ -473,7 +473,7 @@ const BookingConfirmation: React.FC = () => {
 
             <div className="mb-5">
               <p className="text-[10px] font-extrabold text-slate-400 uppercase tracking-widest mb-2">
-                Seats
+                Seat Number
               </p>
               <div className="flex flex-wrap gap-1.5">
                 {selectedSeats.map((n) => (

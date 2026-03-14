@@ -313,7 +313,7 @@ const SeatSelection: React.FC = () => {
 
             <div className="mb-5">
               <p className="text-[10px] font-extrabold text-slate-400 uppercase tracking-widest mb-2">
-                Selected Seats
+                Selected Seat Number
               </p>
               {selected.length === 0 ? (
                 <p className="text-slate-300 text-sm">None selected yet</p>

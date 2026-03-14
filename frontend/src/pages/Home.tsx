@@ -91,7 +91,7 @@ const Home: React.FC = () => {
         <img
           src={assets.hero_image}
           alt="Bus journey"
-          className="w-full h-full object-cover object-center brightness-75"
+          className="w-full h-full object-cover object-center brightness-93"
         />
 
         <div className="absolute inset-0 flex flex-col justify-center items-start z-10 text-white pl-[6%] gap-5 animate-fadeIn">
