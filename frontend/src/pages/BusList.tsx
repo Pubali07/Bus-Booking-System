@@ -39,6 +39,7 @@ const BusList: React.FC = () => {
     setSelSlots([]);
     setPage(1);
   };
+
   const hasFilters = !!(selSeatType || selAC || selSlots.length);
 
   const toggleSlot = (s: string): void => {
@@ -111,43 +112,27 @@ const BusList: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-slate-50">
+
+      {/* ── Route Banner ── */}
       {(from && to) || q ? (
-        <div className="bg-linear-to-r from-indigo-600 to-indigo-500 px-6 py-3">
+        <div className="bg-gradient-to-r from-indigo-600 to-indigo-500 px-6 py-3">
           <div className="max-w-7xl mx-auto flex items-center gap-4 flex-wrap">
             {from && to ? (
               <div className="flex items-center gap-2">
-                <img
-                  src={assets.location_icon_colored}
-                  alt=""
-                  className="w-4 h-4 brightness-[10]"
-                />
+                <img src={assets.location_icon_colored} alt="" className="w-4 h-4 brightness-[10]" />
                 <span className="text-white font-bold text-sm">{from}</span>
-                <img
-                  src={assets.arrow_icon}
-                  alt=""
-                  className="w-4 h-4 brightness-[10]"
-                />
+                <img src={assets.arrow_icon} alt="" className="w-4 h-4 brightness-[10]" />
                 <span className="text-white font-bold text-sm">{to}</span>
               </div>
             ) : (
               <div className="flex items-center gap-2">
-                <img
-                  src={assets.search_icon}
-                  alt=""
-                  className="w-4 h-4 brightness-[10]"
-                />
-                <span className="text-white font-bold text-sm">
-                  Results for "{q}"
-                </span>
+                <img src={assets.search_icon} alt="" className="w-4 h-4 brightness-[10]" />
+                <span className="text-white font-bold text-sm">Results for "{q}"</span>
               </div>
             )}
             {date && (
               <div className="flex items-center gap-1.5">
-                <img
-                  src={assets.calendar_icon_colored}
-                  alt=""
-                  className="w-3.5 h-3.5 brightness-[10]"
-                />
+                <img src={assets.calendar_icon_colored} alt="" className="w-3.5 h-3.5 brightness-[10]" />
                 <span className="text-white/80 text-xs">
                   {new Date(date).toLocaleDateString("en-IN", {
                     weekday: "short",
@@ -167,15 +152,16 @@ const BusList: React.FC = () => {
         </div>
       ) : null}
 
-<div className="max-w-7xl mx-auto px-6 py-6 flex flex-col lg:flex-row gap-6 items-start">
+      {/* ── Main Layout — grid keeps sidebar and content from ever overlapping ── */}
+      <div className={`max-w-7xl mx-auto px-6 py-6 gap-6 items-start ${sidebarOpen ? "grid grid-cols-1 lg:grid-cols-[240px_1fr]" : "flex flex-col"}`}>
+
+        {/* ── Sidebar ── */}
         {sidebarOpen && (
-          <aside className="w-full lg:w-60 shrink-0 bg-white border border-slate-200 rounded-2xl p-5 shadow-sm sticky top-20">
+          <aside className="w-full lg:w-60 shrink-0 bg-white border border-slate-200 rounded-2xl p-5 shadow-sm lg:sticky lg:top-20 z-10">
             <div className="flex items-center justify-between mb-4 pb-3 border-b border-slate-100">
               <div className="flex items-center gap-2">
                 <img src={assets.filter_icon} alt="" className="w-4 h-4" />
-                <span className="font-extrabold text-slate-800 text-sm">
-                  Filters
-                </span>
+                <span className="font-extrabold text-slate-800 text-sm">Filters</span>
               </div>
               {hasFilters && (
                 <button
@@ -234,7 +220,8 @@ const BusList: React.FC = () => {
           </aside>
         )}
 
-        <div className="flex-1 min-w-0">
+        {/* ── Bus List ── */}
+        <div className="min-w-0 w-full">
           <div className="flex items-center gap-3 mb-5 flex-wrap">
             <button
               onClick={() => setSidebarOpen(!sidebarOpen)}
@@ -244,9 +231,7 @@ const BusList: React.FC = () => {
               {sidebarOpen ? "Hide Filters" : "Show Filters"}
             </button>
 
-            <h2 className="text-xl font-extrabold text-slate-800">
-              Available Buses
-            </h2>
+            <h2 className="text-xl font-extrabold text-slate-800">Available Buses</h2>
 
             {activeChips.map((chip) => (
               <span
@@ -271,19 +256,12 @@ const BusList: React.FC = () => {
           {loading ? (
             <div className="flex flex-col gap-3">
               {[1, 2, 3].map((i) => (
-                <div
-                  key={i}
-                  className="h-24 rounded-2xl bg-slate-200 animate-pulse"
-                />
+                <div key={i} className="h-24 rounded-2xl bg-slate-200 animate-pulse" />
               ))}
             </div>
           ) : error ? (
             <div className="flex flex-col items-center justify-center py-20 bg-white border border-red-100 rounded-2xl">
-              <img
-                src={assets.cautionIconColored}
-                alt=""
-                className="w-12 mb-4"
-              />
+              <img src={assets.cautionIconColored} alt="" className="w-12 mb-4" />
               <p className="text-red-500 font-semibold text-sm">{error}</p>
             </div>
           ) : buses.length === 0 ? (
@@ -316,10 +294,9 @@ const BusList: React.FC = () => {
                   key={p}
                   onClick={() => setPage(p)}
                   className={`w-9 h-9 rounded-lg text-sm font-bold transition-all cursor-pointer border
-                    ${
-                      p === page
-                        ? "bg-indigo-600 text-white border-indigo-600 shadow-md shadow-indigo-200"
-                        : "bg-white text-slate-600 border-slate-200 hover:border-indigo-300"
+                    ${p === page
+                      ? "bg-indigo-600 text-white border-indigo-600 shadow-md shadow-indigo-200"
+                      : "bg-white text-slate-600 border-slate-200 hover:border-indigo-300"
                     }`}
                 >
                   {p}
@@ -337,6 +314,8 @@ const BusList: React.FC = () => {
     </div>
   );
 };
+
+/* ── Sub-components ── */
 
 const FilterSection: React.FC<{
   title: string;
@@ -364,11 +343,7 @@ const RadioItem: React.FC<{
     <div
       onClick={onChange}
       className={`w-4 h-4 rounded-full border-2 flex items-center justify-center shrink-0 transition-all cursor-pointer
-        ${
-          checked
-            ? "border-indigo-600"
-            : "border-slate-300 hover:border-indigo-400"
-        }`}
+        ${checked ? "border-indigo-600" : "border-slate-300 hover:border-indigo-400"}`}
     >
       {checked && <div className="w-2 h-2 rounded-full bg-indigo-600" />}
     </div>
@@ -391,10 +366,9 @@ const Checkbox: React.FC<{
     <div
       onClick={onChange}
       className={`w-4 h-4 rounded-md border-2 flex items-center justify-center shrink-0 transition-all cursor-pointer
-        ${
-          checked
-            ? "bg-indigo-600 border-indigo-600"
-            : "bg-white border-slate-300 hover:border-indigo-400"
+        ${checked
+          ? "bg-indigo-600 border-indigo-600"
+          : "bg-white border-slate-300 hover:border-indigo-400"
         }`}
     >
       {checked && (
@@ -404,9 +378,7 @@ const Checkbox: React.FC<{
     <span>
       {label}
       {sub && (
-        <span className="text-[10px] text-slate-400 ml-1 font-normal">
-          {sub}
-        </span>
+        <span className="text-[10px] text-slate-400 ml-1 font-normal">{sub}</span>
       )}
     </span>
   </label>
@@ -421,10 +393,9 @@ const PageBtn: React.FC<{
     onClick={onClick}
     disabled={disabled}
     className={`w-9 h-9 flex items-center justify-center rounded-lg border text-sm font-bold transition-all
-      ${
-        disabled
-          ? "border-slate-200 text-slate-300 bg-white cursor-not-allowed"
-          : "border-slate-200 bg-white text-slate-600 hover:border-indigo-300 cursor-pointer"
+      ${disabled
+        ? "border-slate-200 text-slate-300 bg-white cursor-not-allowed"
+        : "border-slate-200 bg-white text-slate-600 hover:border-indigo-300 cursor-pointer"
       }`}
   >
     {label}
