@@ -13,7 +13,7 @@ const navIconsColored: Record<string, string> = {
   "My Bookings": assets.tick_icon,
 };
 
-const Navbar: React.FC = () => {
+const Navbar = () => {
   const location = useLocation();
   const navigate = useNavigate();
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -43,9 +43,11 @@ const Navbar: React.FC = () => {
           to="/"
           className="flex items-center gap-2.5 no-underline shrink-0"
         >
-          <div className="w-9 h-9 rounded-xl bg-linear-to-br from-indigo-600 to-blue-400 flex items-center justify-center text-lg shadow-md shadow-indigo-200">
-            🚌
-          </div>
+          <img
+            src={assets.bus_logo2}
+            alt="BusBook logo"
+            className="w-12 h-12 rounded-xl object-cover"
+          />
           <span className="font-extrabold text-xl text-slate-800 tracking-tight">
             Bus<span className="text-indigo-600">Book</span>
           </span>

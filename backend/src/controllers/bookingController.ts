@@ -13,7 +13,10 @@ export const createBooking = async (req: Request, res: Response) => {
       totalPrice,
     });
 
-    await Seat.updateMany({ seatNumber: { $in: seats } }, { isBooked: true });
+    await Seat.updateMany(
+      { bus, seatNumber: { $in: seats } },
+      { $set: { isBooked: true } }
+    )
 
     res.status(201).json({ success: true, booking });
   } catch (error) {

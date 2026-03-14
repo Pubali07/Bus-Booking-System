@@ -167,9 +167,9 @@ const BusList: React.FC = () => {
         </div>
       ) : null}
 
-      <div className="max-w-7xl mx-auto px-6 py-6 flex gap-6 items-start">
+<div className="max-w-7xl mx-auto px-6 py-6 flex flex-col lg:flex-row gap-6 items-start">
         {sidebarOpen && (
-          <aside className="w-60 shrink-0 bg-white border border-slate-200 rounded-2xl p-5 shadow-sm sticky top-20">
+          <aside className="w-full lg:w-60 shrink-0 bg-white border border-slate-200 rounded-2xl p-5 shadow-sm sticky top-20">
             <div className="flex items-center justify-between mb-4 pb-3 border-b border-slate-100">
               <div className="flex items-center gap-2">
                 <img src={assets.filter_icon} alt="" className="w-4 h-4" />

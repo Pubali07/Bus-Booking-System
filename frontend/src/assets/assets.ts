@@ -20,6 +20,8 @@ import listIcon from "./listIcon.svg"
 import cautionIconColored from "./cautionIconColored.svg"
 import user_profile from "./user_profile.png"
 import hero_image from "./hero_image.jpg"
+import bus_logo from "./bus_logo.png"
+import bus_logo2 from "./bus_logo2.gif"
 
 export const assets = {
   menu_icon,
@@ -43,7 +45,9 @@ export const assets = {
   listIcon,
   cautionIconColored,
   user_profile,
-  hero_image
+  hero_image,
+  bus_logo,
+  bus_logo2
 }
 
 export const cityList = [
