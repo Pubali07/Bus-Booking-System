@@ -87,7 +87,8 @@ const BookingConfirmation: React.FC = () => {
         })),
         totalPrice,
       });
-      setBookingId(res.data.booking._id ?? res.data.booking.id ?? "");
+     
+      setBookingId(res.data.id ?? "")
       setStatus("success");
     } catch {
       setErrorMsg("Booking failed. Please try again.");

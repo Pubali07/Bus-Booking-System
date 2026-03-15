@@ -220,7 +220,7 @@ const SeatSelection: React.FC = () => {
               </div>
             ) : (
               <>
-                <div className="inline-block border-2 border-slate-200 rounded-2xl p-5 bg-gradient-to-b from-slate-50 to-indigo-50/30">
+                <div className="inline-block border-2 border-slate-200 rounded-2xl p-5 bg-linear-to-b from-slate-50 to-indigo-50/30">
                   <div className="flex justify-end mb-4">
                     <div className="w-11 h-9 rounded-lg bg-slate-200 flex items-center justify-center text-base border-2 border-dashed border-slate-300"></div>
                   </div>
