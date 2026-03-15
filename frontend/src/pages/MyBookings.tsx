@@ -4,7 +4,6 @@ import { api } from "../services/api";
 import { assets } from "../assets/assets";
 import type { Bus } from "../types/bus";
 
-
 interface Passenger {
   name: string;
   age: number;
@@ -20,7 +19,6 @@ interface Booking {
   createdAt: string;
 }
 
-
 const formatDate = (iso: string): string => {
   const d = new Date(iso);
   return d.toLocaleDateString("en-IN", {
@@ -34,7 +32,6 @@ const formatTime = (iso: string): string => {
   const d = new Date(iso);
   return d.toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" });
 };
-
 
 const MyBookings: React.FC = () => {
   const navigate = useNavigate();
@@ -60,15 +57,13 @@ const MyBookings: React.FC = () => {
     fetchBookings();
   }, []);
 
-
   if (loading)
     return (
       <div className="min-h-screen flex flex-col items-center justify-center gap-4 bg-slate-50">
-        <span className="text-5xl animate-spin">🚌</span>
+        <div className="w-10 h-10 rounded-full border-4 border-indigo-100 border-t-indigo-600 animate-spin" />
         <p className="text-slate-400 text-sm">Loading your bookings...</p>
       </div>
     );
-
 
   if (error)
     return (
@@ -85,7 +80,6 @@ const MyBookings: React.FC = () => {
         </button>
       </div>
     );
-
 
   if (bookings.length === 0)
     return (
@@ -115,11 +109,9 @@ const MyBookings: React.FC = () => {
       </div>
     );
 
-
   return (
     <div className="min-h-screen bg-slate-50">
       <div className="max-w-3xl mx-auto px-6 py-8">
-       
         <div className="mb-7">
           <h1 className="font-extrabold text-slate-800 text-2xl tracking-tight">
             My Bookings
@@ -139,14 +131,12 @@ const MyBookings: React.FC = () => {
                 key={booking._id}
                 className="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden transition-all duration-200"
               >
-              
                 <button
                   onClick={() => setExpanded(isOpen ? null : booking._id)}
                   className="w-full text-left px-6 py-5 cursor-pointer bg-transparent border-0 hover:bg-slate-50/70 transition-colors"
                 >
                   <div className="flex items-start justify-between gap-4">
                     <div className="flex items-start gap-4 flex-1 min-w-0">
-                      
                       <img
                         src={assets.bus_logo2}
                         alt="BusBook logo"
@@ -188,7 +178,7 @@ const MyBookings: React.FC = () => {
                           </span>
                         ))}
                       </div>
-                    
+
                       <div
                         className={`mt-2 flex justify-end transition-transform duration-200 ${
                           isOpen ? "rotate-180" : ""
@@ -212,7 +202,6 @@ const MyBookings: React.FC = () => {
                   </div>
                 </button>
 
-        
                 {isOpen && (
                   <div className="px-6 pb-5 border-t border-slate-100">
                     {/* Tear line effect */}
@@ -249,7 +238,6 @@ const MyBookings: React.FC = () => {
                       </div>
                     </div>
 
-                   
                     <div>
                       <p className="text-[10px] font-extrabold text-slate-400 uppercase tracking-widest mb-2">
                         Passengers
